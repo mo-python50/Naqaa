@@ -25,7 +25,7 @@
 
 ## شرح بالفيديو
 
-▶️ [شاهد شرح المشروع على يوتيوب](https://youtube.com/PUT-LINK-HERE)
+▶️ [توثيق المشروع على يوتيوب](https://youtu.be/xpVhgxdUJp4)
 
 ## المشكلة
 
