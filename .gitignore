@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+desktop.ini
+
+*.wav
+*.mp4
+*_decisions.json
+/sim_ecapa.npy
+
+models/ecapa/
