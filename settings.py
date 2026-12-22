@@ -2,7 +2,7 @@ INPUT_FILE = "sample.mp3"
 OUTPUT_FILE = None
 PAUSE_SECONDS = 1.0
 
-METHOD = "agent"
+METHOD = "classic2"
 
 REMOVE_AUDIENCE = True
 SAFER_MODE = False

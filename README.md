@@ -23,6 +23,10 @@
 
 برنامج بلغة Python ياخذ تسجيل تلاوة من محفل قديم، ويحذف أصوات الحضور («الله»، «ربنا يبارك فيك»)، ويخلي كل سكتة بين الآيات بالمدة اللي تختارها، **بدون ما يقطع ولا حرف من القارئ**.
 
+## شرح بالفيديو
+
+▶️ [شاهد شرح المشروع على يوتيوب](https://youtube.com/PUT-LINK-HERE)
+
 ## المشكلة
 
 | المشكلة | مثال |
@@ -37,7 +41,7 @@
 | الطريقة | كيف تشتغل؟ | تختارها من |
 |---|---|---|
 | **classic** (طريقتنا الأولى) | تقيس قوة الصوت عشان تلقى التلاوة، وبعدين بصمة الصوت (Resemblyzer + ECAPA) تكشف المقاطع اللي ما تشبه القارئ. | `METHOD = "classic"` |
-| **agent** (الطريقة الثانية) | ثلاث مجسات (بصمة الصوت، نوع الصوت، النغمة)، ومصنّف صغير يتعلم من كل مقطع لحاله، وقرار ثابت ما يتقلب (Viterbi)، وحماية لأطراف الآيات. | `METHOD = "agent"` |
+| **classic2** (الطريقة الثانية) | ثلاث مجسات (بصمة الصوت، نوع الصوت، النغمة)، ومصنّف صغير يتعلم من كل مقطع لحاله، وقرار ثابت ما يتقلب (Viterbi)، وحماية لأطراف الآيات. | `METHOD = "classic2"` |
 
 ## طريقة التشغيل
 
@@ -57,7 +61,7 @@ pip install resemblyzer --no-deps
 ```python
 INPUT_FILE = "sample.mp3"
 PAUSE_SECONDS = 1.0
-METHOD = "agent"
+METHOD = "classic2"
 ```
 
 وشغّل:
@@ -74,11 +78,11 @@ python run.py
 
 | المقطع | قبل | بعد |
 |---|---:|---:|
-| sample (agent) | 7:01 | 1:44 |
-| sample3 (agent) | 0:45 | 0:18 |
+| sample (classic2) | 7:01 | 1:44 |
+| sample3 (classic2) | 0:45 | 0:18 |
 | sample (classic) | 7:01 | 2:25 |
 
-- طريقة الوكيل حذفت **كل** مواضع الحضور اللي سمعناها في المقطع الأول.
+- طريقة classic2 حذفت **كل** مواضع الحضور اللي سمعناها في المقطع الأول.
 - كل النماذج داخل البرنامج: **25 ميغا** بدون تنزيل.
 - تسجيل طوله **56 دقيقة** خلص في **6 دقائق** على جهاز عادي.
 
@@ -98,8 +102,8 @@ python run.py
 | `experiments.py` | تجارب: قوة الصوت، ومقارنة Resemblyzer و ECAPA |
 | `naqaa/audio.py` | كل شغل ffmpeg: قراءة الصوت وحفظه، وبناء الناتج |
 | `naqaa/detect.py` | النماذج والتحليل وقرار Viterbi |
-| `naqaa/clean.py` | الطريقتين: agent و classic |
-| `naqaa/models/` | نماذج الوكيل (ONNX) |
+| `naqaa/clean.py` | الطريقتين: classic2 و classic |
+| `naqaa/models/` | نماذج classic2 (ONNX) |
 | `Basi.py` ... `listen.py` | ملفات التعلّم الأولى، خطوة بخطوة |
 
 ---
@@ -112,6 +116,10 @@ python run.py
 
 A Python tool for old live Quran recitation recordings. It removes audience sounds and sets every pause between verses to the length you choose. **It never cuts the reciter.**
 
+### Video
+
+▶️ [Watch the project walkthrough on YouTube](https://youtube.com/PUT-LINK-HERE)
+
 ### The rule
 
 **When in doubt, keep.**
@@ -121,7 +129,7 @@ A Python tool for old live Quran recitation recordings. It removes audience soun
 | Method | How it works | Set with |
 |---|---|---|
 | **classic** | Finds the recitation by loudness, then voice prints (Resemblyzer + ECAPA) flag parts that do not sound like the reciter. | `METHOD = "classic"` |
-| **agent** | Three sensors (voice print, sound type, pitch), a small classifier trained on each file, a steady decision (Viterbi), and protection for verse edges. | `METHOD = "agent"` |
+| **classic2** | Three sensors (voice print, sound type, pitch), a small classifier trained on each file, a steady decision (Viterbi), and protection for verse edges. | `METHOD = "classic2"` |
 
 ### How to run
 
@@ -150,11 +158,11 @@ Three test clips (`sample.mp3`, `sample2.mp3`, `sample3.mp3`) and their results 
 
 | File | Before | After |
 |---|---:|---:|
-| sample (agent) | 7:01 | 1:44 |
-| sample3 (agent) | 0:45 | 0:18 |
+| sample (classic2) | 7:01 | 1:44 |
+| sample3 (classic2) | 0:45 | 0:18 |
 | sample (classic) | 7:01 | 2:25 |
 
-- The agent method removed **every** audience spot we heard in the first file.
+- The classic2 method removed **every** audience spot we heard in the first file.
 - All models are inside the project: **25 MB**, no downloads.
 - A **56-minute** recording takes about **6 minutes** on a normal PC.
 
@@ -173,8 +181,8 @@ run.py              Run
 experiments.py      Loudness test and model comparison
 naqaa/audio.py      All ffmpeg work: read, save, build the output
 naqaa/detect.py     Models, analysis and the Viterbi decision
-naqaa/clean.py      Both methods: agent and classic
-naqaa/models/       Agent models (ONNX)
+naqaa/clean.py      Both methods: classic2 and classic
+naqaa/models/       classic2 models (ONNX)
 Basi.py ... listen.py   First learning files, step by step
 ```
 
